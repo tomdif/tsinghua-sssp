@@ -1,0 +1,24 @@
+[package]
+name = "tsinghua-sssp"
+version = "0.1.0"
+edition = "2021"
+description = "Implementation of Duan-Mao-Mao-Shu-Yin O(m log^{2/3} n) SSSP (arXiv:2504.17033)"
+
+[lib]
+path = "src/lib.rs"
+
+[dependencies]
+rand = "0.8"
+rand_chacha = "0.3"
+
+[dev-dependencies]
+criterion = { version = "0.5", features = ["html_reports"] }
+
+[[bench]]
+name = "compare"
+harness = false
+
+[profile.release]
+lto = "fat"
+codegen-units = 1
+debug = true
